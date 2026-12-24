@@ -8,7 +8,7 @@ Perla is a full-stack personal **task and wish manager**. Users create an accoun
 
 ## Features
 
-- **Authentication** — register with name, gender, date of birth, email and password; log in with **email or username**; log out from any page
+- **Authentication** — register with first name, last name, gender, date of birth, email, a unique username and a password (entered twice); log in with **email or username**; log out from any page
 - **Profile and dashboard** — profile picture, cover image and editable bio, plus live counts of total, done and pending wishes and tasks
 - **Wishlist** — add, edit, delete and complete wishes
 - **Task list** — add, edit, delete and complete tasks, each with an optional deadline (green = upcoming, yellow = due within 24 hours, red = overdue)

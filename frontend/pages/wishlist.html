@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perla — Wishlist</title>
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/table.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <a href="profile.html" class="nav-logo">Perla</a>
+      <div class="nav-links">
+        <a href="profile.html" class="nav-link">◎ Profile</a>
+        <a href="tasklist.html" class="nav-link">✦ Tasks</a>
+        <a href="settings.html" class="nav-link">⚙ Settings</a>
+        <button class="nav-logout" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+      <!-- Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">🌊 My Wishlist</h1>
+          <p class="page-subtitle">Your dreams, crystallizing into pearls.</p>
+        </div>
+        <button class="btn-add" onclick="openAddModal()">+ Add Wish</button>
+      </div>
+
+      <!-- Message Box -->
+      <div id="message" class="message hidden"></div>
+
+      <!-- Table -->
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 48px">Done</th>
+              <th>Date & Time</th>
+              <th>Wish</th>
+              <th style="width: 120px">Highlight</th>
+              <th style="width: 100px">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="wishTableBody">
+            <tr id="emptyRow">
+              <td colspan="5" class="empty-state">
+                No wishes yet. Add your first wish! 🌊
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Add / Edit Modal -->
+    <div class="modal-overlay hidden" id="modalOverlay">
+      <div class="modal">
+        <h2 class="modal-title" id="modalTitle">Add a Wish</h2>
+
+        <div class="form-group">
+          <label for="wishInput">Your Wish</label>
+          <textarea
+            id="wishInput"
+            placeholder="Write your wish here..."
+            rows="3"
+          ></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-primary" onclick="saveWish()">Save</button>
+          <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const t = localStorage.getItem("perla_theme") || "light";
+      document.documentElement.setAttribute("data-theme", t);
+    </script>
+    <script src="../js/wishlist.js"></script>
+  </body>
+</html>

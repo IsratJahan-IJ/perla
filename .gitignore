@@ -1,0 +1,25 @@
+#node_modules
+# Keep environment variables out of version control
+#.env
+#/generated/prisma
+
+
+# Dependencies
+node_modules/
+
+# Secrets - never upload these
+.env
+.env.local
+
+# Database files (contain user data)
+*.db
+*.db-journal
+
+# User uploaded images
+uploads/*
+!uploads/.gitkeep
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String   @id @default(cuid())
+  firstName         String
+  lastName          String
+  gender            String
+  dateOfBirth       String
+  email             String   @unique
+  username          String   @unique
+  passwordHash      String
+  bio               String?
+  profilePicture    String?
+  backgroundPicture String?
+  isVerified        Boolean  @default(false)
+  createdAt         DateTime @default(now())
+
+  wishes Wish[]
+  tasks  Task[]
+}
+
+model Wish {
+  id             String   @id @default(cuid())
+  userId         String
+  wishText       String
+  isCompleted    Boolean  @default(false)
+  highlightColor String?
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Task {
+  id             String   @id @default(cuid())
+  userId         String
+  taskText       String
+  isCompleted    Boolean  @default(false)
+  deadline       String?
+  highlightColor String?
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perla — Verify Email</title>
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <!-- Logo -->
+        <div class="auth-logo">
+          <h1>Perla</h1>
+          <p class="auth-tagline">the ocean tear</p>
+        </div>
+
+        <!-- Title -->
+        <h2 class="auth-title">Verify your email</h2>
+
+        <!-- Description -->
+        <p class="verify-description">
+          We sent a 6-digit code to <strong id="displayEmail"></strong>. Enter
+          it below to activate your account.
+        </p>
+
+        <!-- Message Box -->
+        <div id="message" class="message hidden"></div>
+
+        <!-- OTP Form -->
+        <div class="auth-form">
+          <div class="form-group">
+            <label for="otpCode">Verification Code</label>
+            <input
+              type="text"
+              id="otpCode"
+              class="otp-input"
+              placeholder="000000"
+              maxlength="6"
+            />
+          </div>
+
+          <button class="btn-primary" id="verifyBtn" onclick="verifyOTP()">
+            Verify Email
+          </button>
+
+          <p class="auth-switch">
+            Wrong email? <a href="register.html">Go back</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Ocean decoration -->
+      <div class="ocean-decoration">
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+      </div>
+    </div>
+
+    <script src="../js/verify.js"></script>
+  </body>
+</html>

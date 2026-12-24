@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perla — Settings</title>
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/settings.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <a href="profile.html" class="nav-logo">Perla</a>
+      <div class="nav-links">
+        <a href="profile.html" class="nav-link">◎ Profile</a>
+        <a href="wishlist.html" class="nav-link">✦ Wishes</a>
+        <a href="tasklist.html" class="nav-link">📋 Tasks</a>
+        <button class="nav-logout" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+      <div class="settings-header">
+        <h1 class="page-title">⚙ Settings</h1>
+        <p class="page-subtitle">Manage your account and preferences.</p>
+      </div>
+
+      <!-- Message Box -->
+      <div id="message" class="message hidden"></div>
+
+      <!-- ─── Appearance ─────────────────────────────────────── -->
+      <div class="settings-card">
+        <h2 class="card-title">🎨 Appearance</h2>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <p class="setting-label">Theme</p>
+            <p class="setting-desc">
+              Switch between The Surface (light) and The Deep (dark).
+            </p>
+          </div>
+          <div class="theme-toggle-group">
+            <button
+              class="theme-btn active"
+              id="lightBtn"
+              onclick="setTheme('light')"
+            >
+              ☀ Light
+            </button>
+            <button class="theme-btn" id="darkBtn" onclick="setTheme('dark')">
+              ◑ Dark
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Account ────────────────────────────────────────── -->
+      <div class="settings-card">
+        <h2 class="card-title">👤 Account</h2>
+
+        <!-- Change Username -->
+        <div class="setting-row stacked">
+          <p class="setting-label">Change Username</p>
+          <div class="input-row">
+            <input
+              type="text"
+              id="newUsername"
+              placeholder="Enter new username"
+            />
+            <button class="btn-save" onclick="changeUsername()">Save</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Change Password -->
+        <div class="setting-row stacked">
+          <p class="setting-label">Change Password</p>
+          <div class="input-col">
+            <input
+              type="password"
+              id="currentPassword"
+              placeholder="Current password"
+            />
+            <input
+              type="password"
+              id="newPassword"
+              placeholder="New password"
+            />
+            <input
+              type="password"
+              id="confirmNewPassword"
+              placeholder="Confirm new password"
+            />
+            <button class="btn-save" onclick="changePassword()">
+              Update Password
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Data & Privacy ─────────────────────────────────── -->
+      <div class="settings-card">
+        <h2 class="card-title">🔒 Data & Privacy</h2>
+
+        <!-- Download Data -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <p class="setting-label">Download Your Data</p>
+            <p class="setting-desc">
+              Export all your wishes and tasks as a JSON file.
+            </p>
+          </div>
+          <button class="btn-save" onclick="downloadData()">Download</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Delete Account -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <p class="setting-label danger-label">Delete Account</p>
+            <p class="setting-desc">
+              Permanently delete your account and all your data. This cannot be
+              undone.
+            </p>
+          </div>
+          <button class="btn-danger" onclick="confirmDeleteAccount()">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const t = localStorage.getItem("perla_theme") || "light";
+      document.documentElement.setAttribute("data-theme", t);
+    </script>
+    <script src="../js/settings.js"></script>
+  </body>
+</html>
